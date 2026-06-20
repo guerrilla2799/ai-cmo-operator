@@ -1,4 +1,6 @@
 # AI CMO Operator
+<img width="2752" height="1536" alt="ai-cmo-operator-banner" src="https://github.com/user-attachments/assets/7d23ccff-73fe-4dc2-b145-0ede892e4e5a" />
+
 
 An open-source AI VP of Marketing for in-house B2B marketing teams. Built around three principles. The app and the agent are one system. Context loads modularly through a 10-file portfolio. Every skill ends with an action, not advice.
 
