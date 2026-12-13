@@ -1,149 +1,62 @@
-# EVALUATION_TESTS.md — How We Know the AI CMO Is Working
+# Evaluation tests
 
-Three pre-defined tests. Each measures something specific. Each has a clear pass criteria. If the AI CMO fails any of these after 30 days, the system needs adjustment, not expansion.
+Use these tests to see whether the AI CMO is working. Start with the health metric, because it tells you whether the other three tests are worth running yet.
 
-The point of writing these BEFORE Week 1: define the bar, then ship, then measure. No moving goalposts.
+## The health metric: corrections per week
 
----
+The target is 2 to 5 corrections a week. Fewer means nobody is reading the output closely or nobody is logging what they changed. More than ten in a week usually means a context file is wrong and needs a rewrite, which beats logging the same correction over and over.
 
-## Test 1: Voice Unblind Test
+Run it weekly. Say "is the AI CMO working", or run the script yourself:
 
-### What this measures
+```bash
+python3 skills/cmo-health/scripts/health.py report
+```
 
-Whether your founder can distinguish AI-drafted content from human-drafted content. If they can, voice fingerprinting is broken. If they can't, ship.
+It exits 0 when everything is fine and 1 when it raises a flag.
 
-### When to run
+| Flag | Raised when | What to do |
+|---|---|---|
+| LOOP_DEAD | No corrections in 14 days, once the first wrap or correction is at least 14 days old | Check you're wrapping every session. If the wraps keep saying "none", read the next few briefs line by line before you wrap. |
+| HIGH_CORRECTIONS | More than 10 corrections in 7 days | Run `cmo-promote`, then rewrite the context file the corrections keep pointing at |
+| PROMOTE_DUE | 15 or more unpromoted corrections, or any unpromoted correction once the last promotion is more than 35 days old (before the first promotion, the oldest unpromoted correction) | Run `cmo-promote` |
+| STATE_STALE | The newest `STATE.md` block is more than 7 days old | Wrap your next session |
+| STALE_CONTEXT | A context file hasn't been reviewed in 30 days | Read it, fix what's wrong, update its "Last reviewed" date |
+| NOT_SENT_AGING | A draft has been marked NOT SENT for more than 7 days | Send it or kill it |
 
-30 days after the founder-content-drafts cron is live (so 8 to 12 drafted posts on record).
+If the health metric is off, fix that before you run anything below.
 
-### How to run
+## Test 1: voice unblind
 
-1. Select 5 LinkedIn drafts attributed to the founder where status in ("sent", "approved"). Three drafted by AI CMO, two drafted by hand (or paste in real prior founder posts if needed).
-2. Strip metadata. Just body text.
-3. Show founder via Slack DM: "Which of these did you write or would you have written? Which feel off?"
-4. Record classifications.
+This tests whether the person a voice belongs to can tell AI drafts from their own writing.
 
-### Pass criteria
+Run it after 30 days of drafting in that voice, with at least eight drafts on record. Pick three AI drafts the person approved and two pieces they wrote themselves. Strip everything but the body text and ask, "Which of these did you write?"
 
-- **Pass:** Founder correctly identifies 2 or fewer out of 3 AI drafts as AI. Random guessing is ~50%. If at or near that, we're at human-quality voice match.
-- **Fail:** Founder identifies all 3 AI drafts as AI, OR says "none of these sound like me" about any.
+It passes when they pick out no more than two of the three AI drafts as not theirs, and fails when they pick out all three. Log anything they say about how a piece sounds as a correction either way. On a fail, also update the person's voice block in `communication-style.md`, and test again in 14 days.
 
-### What happens on fail
+## Test 2: claims backtest
 
-- Append CORRECTIONS.md with founder's specific feedback
-- Update communication-style.md if new rule emerges
-- Update founder-content-draft.md voice fingerprint validator
-- Re-test in 14 days
+Test `cmo-claims` on claim errors you already know about (numbers, names, and quotes), so you can see exactly what it catches and what it misses.
 
----
+Run it before the first external draft goes out. Take 20 past drafts, including at least five with no problems as controls, and mark every known problem by hand before running anything. Look for wrong revenue figures, wrong customer counts, wrong titles, invented quotes, and misattributed deals. Then run the check on each:
 
-## Test 2: Number Accuracy Backtest (Hallucination Guard)
+```bash
+python3 skills/cmo-claims/scripts/extract_claims.py path/to/draft.md
+```
 
-### What this measures
+Follow it with a `cmo-judge` review in claims mode, and compare the results with your annotations.
 
-Whether the hallucination guard catches the number errors we know exist in historical drafts. The most important defensive layer.
+It passes when 90% or more of the known problems get flagged and the check wrongly flags fewer than one in five of the clean drafts. On a fail, look at which kind of error slipped through. If a register row was missing, add it to `claims-register.md`. If the script didn't extract the pattern, fix the script and add a test in `tests/`.
 
-### When to run
+## Test 3: decision velocity
 
-End of Week 2 (when guard is live but before any external sends).
+Bundled decision memos are supposed to get answers faster than one-off asks, and this test measures it. It needs the `cmo-decision-memo` extra.
 
-### How to run
+Take your baseline before you turn the extra on. List every open item waiting on a founder or executive, with the date it was first raised, and work out the median days outstanding.
 
-1. Pull 20 historical content drafts from your existing content.
-2. Before running guard, manually annotate each with known issues:
-   - Wrong ARR figures
-   - Wrong customer counts
-   - Wrong founder titles
-   - Invented quotes
-   - Misattributed deals
-   - (Some drafts will have zero issues. Controls.)
-3. Run hallucination guard against all 20.
-4. Compare verdicts to annotations.
+Measure again at 30 and 60 days, on the same items plus any new ones. For each item a memo handled, record the memo date and the answer date.
 
-### Pass criteria
+It passes when median days outstanding drops 40% or more within 60 days and the count of items waiting more than 10 days drops 30% or more. It fails if nothing improves in 60 days, or if memos get ignored at the same rate as one-off asks. Anything in between is a partial result, so keep the extra on and measure again at 90 days. On a fail, talk to the person you're waiting on. Try shorter memos with two or three decisions, a different day of the week, or routing more decisions to someone else.
 
-- **Pass:** Catches 90%+ of known issues. False positive rate under 20% on clean drafts.
-- **Fail:** Misses more than 2 known issues OR over-flags more than 4 clean drafts.
+## Recording results
 
-### What happens on fail
-
-- Identify which class of error was missed
-- Tighten regex patterns in hallucination-guard.md Stage 1
-- Add missed cases to ground-truth lock
-- Re-test
-
----
-
-## Test 3: Founder Decision Velocity Baseline
-
-### What this measures
-
-Whether the bundled decision memo pattern reduces time-to-decision on stalled items. The proven pattern works once. The AI CMO automates it. We need to confirm it scales.
-
-### When to run
-
-Baseline measurement: NOW, before any AI CMO crons.
-Measurement 1: 30 days after decision-memo-builder is live.
-Measurement 2: 60 days after.
-
-### How to measure
-
-#### Baseline
-
-From your current open items, list every one with `awaiting_founder = true` or equivalent. For each:
-
-- Item name
-- Date first raised
-- Days outstanding as of today
-
-Compute median days outstanding. That's baseline.
-
-#### Measurement after AI CMO live
-
-Same items. Same calculation. For new items raised after AI CMO live:
-
-- Date raised
-- Date founder responded
-- Days to response
-
-For items resolved via bundled memo: which memo, send date, response date.
-
-### Pass criteria
-
-- **Pass:** Median days outstanding drops 40%+ within 60 days. Stalled-items count (>10 days) drops 30%+.
-- **Fail:** No improvement after 60 days, OR founder ignores bundled memos at same rate as Slack DMs.
-
-### What happens on fail
-
-This is the most concerning failure mode. It would mean the AI CMO can't solve the founder's bandwidth problem.
-
-- Direct conversation with founder. Is the format wrong? Timing? Cognitive load?
-- Try alternates: shorter memos (2 to 3 decisions max), different cadence, different delivery
-- If nothing moves velocity: the AI CMO needs to route more decisions to non-founder execs and accept strategic decisions will continue to stall
-
----
-
-## How these tests get run
-
-| Test | Trigger | Owner | Format |
-|---|---|---|---|
-| 1. Voice unblind | 30 days after founder-content cron | VP selects drafts, founder judges | Slack exchange, results in CORRECTIONS.md |
-| 2. Number accuracy backtest | End of Week 2 | VP annotates, AI CMO runs guard | Script in scripts/hallucination-backtest.ts |
-| 3. Founder decision velocity | 30 + 60 days after AI CMO live | VP tracks, AI CMO auto-records | Dashboard widget + monthly report |
-
-Each test logs to audit_log. Each has its own outcome row in evaluation_test table.
-
----
-
-## What we are NOT testing in v1
-
-- Dashboard usability with other team members (schedule when bandwidth allows)
-- Pipeline impact attribution (need 90+ days of clean data)
-- ROI (premature until we know what's working)
-- Long-term founder content engagement (need 8+ weeks of consistent cadence)
-
-These get added to a quarterly evaluation tests file.
-
----
-
-*Update as tests get run and outcomes land.*
+Write each test's result to `workspace/outputs/YYYY-MM-DD-eval-TESTNAME.md`, and log anything you change because of it as a correction in your next wrap.

@@ -3,3 +3,11 @@
 Thumbs.db
 .env
 .env.*
+__pycache__/
+
+# Your company's data: context, memory, ground truth and outputs.
+# Never commit it to this repo. See INSTALL.md for versioning it privately.
+/workspace/
+
+# Personal overrides to the shipped settings.
+.claude/settings.local.json
