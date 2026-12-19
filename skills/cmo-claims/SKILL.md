@@ -6,7 +6,7 @@ description: >-
   Do NOT use for voice or tone (cmo-voice).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Numbers, names, and quotes against the register"
 ---
 

@@ -6,7 +6,7 @@ description: >-
   Do NOT use for numbers, names, or quotes (cmo-claims).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Banned terms by script, voice by the judge"
 ---
 

@@ -6,7 +6,7 @@ description: >-
   NOT SENT items. Do NOT use for the daily brief (cmo-brief).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Is the memory loop alive"
 ---
 

@@ -6,7 +6,7 @@ description: >-
   cost of waiting. Do NOT use for daily priorities (cmo-brief).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Extra: bundled decision memo"
 ---
 

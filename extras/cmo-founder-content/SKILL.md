@@ -6,7 +6,7 @@ description: >-
   and cmo-voice. Do NOT use for company-voice copy.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Extra: founder posts from cited sources"
 ---
 

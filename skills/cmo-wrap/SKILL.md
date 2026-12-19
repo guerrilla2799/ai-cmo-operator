@@ -6,7 +6,7 @@ description: >-
   Do NOT use for the monthly promotion (cmo-promote).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "End-of-session state block and corrections"
 ---
 

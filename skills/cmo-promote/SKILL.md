@@ -6,7 +6,7 @@ description: >-
   advances the index marker. Do NOT use for logging (cmo-wrap).
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Monthly: corrections into context files"
 ---
 

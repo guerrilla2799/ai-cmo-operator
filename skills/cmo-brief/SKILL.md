@@ -6,7 +6,7 @@ description: >-
   and writes a dated brief file. Do NOT use to end a session.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Daily brief: binding constraint and 3 to 5 actions"
 ---
 

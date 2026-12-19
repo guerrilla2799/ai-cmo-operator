@@ -6,7 +6,7 @@ description: >-
   with the reason. Do NOT use for the daily brief.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   short-description: "Extra: go, wait, or no on a program"
 ---
 
