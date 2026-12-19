@@ -7,7 +7,7 @@ With no server, database, or dashboard to run, you open a session in the folder,
 
 ## v2, December 2026
 
-v1 (June 2026) described seven scheduled jobs, a Postgres database, a React dashboard, and a 7am email, for $60 to $80 a month. I ran versions of it with three companies for six months, and the scheduled stack never ran. The first install logged no new corrections in its first 34 days, and the second company never built the stack. The modes barely ran either, writing two output files in six months across all three companies. The end-of-session wrap stuck, though, and by December the three companies' correction logs held 429 entries.
+v1 (June 2026) described seven scheduled jobs, a Postgres database, a React dashboard, and a 7am email, for $60 to $80 a month. I ran versions of it with three companies for six months, and the scheduled stack never ran. The first install logged no new corrections in its first month, and the second company never built the stack. The modes barely ran either, writing two output files across all three companies through December 12. The end-of-session wrap stuck, though, and when I counted on December 13 the three companies' correction logs held 429 entries.
 
 So v2 is rebuilt around the context files and the wrap and promote loops, with one daily brief on top. Four of the other modes come back as opt-in extras, and the scheduled stack is gone. [docs/field-notes.md](docs/field-notes.md) has the full account and [CHANGELOG.md](CHANGELOG.md) lists every change.
 

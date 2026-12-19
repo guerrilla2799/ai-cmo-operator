@@ -4,7 +4,7 @@ Use these tests to see whether the AI CMO is working. Start with the health metr
 
 ## The health metric: corrections per week
 
-The target is 2 to 5 corrections a week. Fewer means nobody is reading the output closely or nobody is logging what they changed. More than ten in a week usually means a context file is wrong and needs a rewrite, which beats logging the same correction over and over.
+Expect a few corrections a week. None in two weeks means nobody is reading the output closely or nobody is logging what they changed. More than ten in a week usually means a context file is wrong and needs a rewrite, which beats logging the same correction over and over.
 
 Run it weekly. Say "is the AI CMO working", or run the script yourself:
 

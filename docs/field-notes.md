@@ -4,7 +4,7 @@ I published v1 in June as a design. Then I ran versions of it with three compani
 
 ## The scheduled stack never ran
 
-v1's headline was seven scheduled jobs, a Postgres database, a React dashboard, and a 7am email, for $60 to $80 a month. In July I audited the first install. Apart from the entries seeded at setup, its correction log hadn't grown in its first 34 days, it had never created its output folder, and the 7am email had never gone out.
+v1's headline was seven scheduled jobs, a Postgres database, a React dashboard, and a 7am email, for $60 to $80 a month. In July I audited the first install. Apart from the entries seeded at setup, its correction log hadn't grown in its first month, it had never created its output folder, and the 7am email had never gone out.
 
 The second company never built the stack at all, and by the third I didn't propose it.
 
@@ -12,13 +12,13 @@ Every scheduled job needed credentials, a server, and someone reading the logs, 
 
 ## The modes barely ran either
 
-v1 described about twenty skills, each meant to run as its own mode (daily ideas, a competitive digest, a decision memo, and so on). By December the three companies had two output files between them from six months of work, one daily brief and one status digest.
+v1 described about twenty skills, each meant to run as its own mode (daily ideas, a competitive digest, a decision memo, and so on). Through December 12 the three companies had two output files between them from six months of work, one daily brief and one status digest.
 
 I'd assumed that even without a schedule, people would call the modes by hand. I barely did, and I wrote them.
 
 ## The memory ran
 
-After the July audit I put correction logging into the end-of-session wrap. I'd finish a working session and the agent would write down where things stood, plus every correction I'd given it. By December the three companies' logs held 429 corrections (264, 88, and 77).
+After the July audit I put correction logging into the end-of-session wrap. I'd finish a working session and the agent would write down where things stood, plus every correction I'd given it. When I counted on December 13, the three companies' logs held 429 corrections (264, 88, and 77).
 
 Most corrections were small, things like "use the March number, not February's," "say customers, not clients," and "the CFO approves anything about pricing." Once logged, each one became a rule the next working session read at the start, along with the context files.
 

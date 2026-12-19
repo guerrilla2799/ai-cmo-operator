@@ -244,7 +244,7 @@ def cmd_report(ws, today, stale_days, as_json):
         print("AI CMO health, %s (workspace: %s)" % (today.isoformat(), ws))
         print("Corrections: %d total. Last 4 weeks, newest first: %s" %
               (len(entries), " / ".join(str(w) for w in weeks)))
-        print("Healthy range is 2 to 5 a week.")
+        print("Flags fire at no corrections in 14 days or more than 10 in 7 days.")
         print("Promoted through C-%04d, last promotion %s, %d unpromoted." %
               (marker, last_promo or "never", len(unpromoted)))
         print("Newest STATE block: %s. Dated outputs in 14 days: %d." % (newest_state or "none", outputs14))

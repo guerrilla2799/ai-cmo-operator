@@ -1,6 +1,6 @@
 # Scheduling the brief
 
-Don't schedule anything for the first two weeks. Run the brief by hand each morning and the wrap at the end of each session. A brief that shows up on its own is easy to skip, and a skipped brief gets no corrections, so the correction log stays empty. v1 started with the schedule. At its first install the scheduled jobs never wrote an output file, and the correction log didn't grow for 34 days ([field-notes.md](field-notes.md)).
+Don't schedule anything for the first two weeks. Run the brief by hand each morning and the wrap at the end of each session. A brief that shows up on its own is easy to skip, and a skipped brief gets no corrections, so the correction log stays empty. v1 started with the schedule. At its first install the scheduled jobs never wrote an output file, and the correction log didn't grow in its first month ([field-notes.md](field-notes.md)).
 
 After two weeks of daily use, if you open the brief every morning anyway, scheduling it saves you a step.
 

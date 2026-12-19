@@ -22,7 +22,7 @@ The number that says whether this is working is corrections per week. Script pat
 
 | Signal | What it means | What to do |
 |---|---|---|
-| 2 to 5 corrections a week | Someone reads the output and the system is learning | Nothing |
+| 1 to 10 corrections a week | Someone reads the output and the system is learning | Nothing |
 | LOOP_DEAD, none in 14 days | Nobody is reviewing the output, or wrap is being skipped | Ask which. If wrap is skipped, run `cmo-wrap` at the end of today's session |
 | HIGH_CORRECTIONS, over 10 in a week | The context files are out of date | Run `cmo-promote` now, then review the files the corrections point at |
 | PROMOTE_DUE | Corrections are piling up outside the files runs load | Run `cmo-promote` |
