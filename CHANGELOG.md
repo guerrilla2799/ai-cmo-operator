@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 (December 2026)
+
+Wording fixes, no behavior change.
+
+- The healthy-range text said 2 to 5 corrections a week, but `cmo-health` flags only above 10 in 7 days or none in 14. The docs and the script's printed note now say what the flags do.
+- Counts are pinned to the dates they were taken: "first month" in place of "34 days", and "through December 12" and "counted December 13" in place of "by December".
+
 ## 2.0.0 (December 2026)
 
 A rewrite around what ran in six months of use with three companies. [docs/field-notes.md](docs/field-notes.md) has the evidence behind each change.
